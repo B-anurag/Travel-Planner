@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Nusa Lembongan Island, Bali. Plan your cliff jump adventure, swim with manta rays, and enjoy pristine beaches.">
+    <title>Nusa Lembongan Island - TRAVEL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="detail-body">
+
+    <!-- Detail Page Header -->
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-dot"></span>
+            <span>TRAVEL</span>
+        </a>
+    </header>
+
+    <!-- Detail Hero Section -->
+    <section class="detail-hero" style="background-image: url('assets/nusa_lembongan.png');">
+        <div class="detail-hero-content">
+            <a href="index.html" class="back-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                <span>Back to Destinations</span>
+            </a>
+            <span class="detail-place">1st place</span>
+            <h1 class="detail-title">Nusa Lembongan</h1>
+        </div>
+    </section>
+
+    <!-- Content Layout -->
+    <main class="detail-container">
+        
+        <!-- Left: Main Information -->
+        <article class="detail-main-info">
+            <section>
+                <h2 class="detail-section-title">about the destination</h2>
+                <p class="detail-text">
+                    Nusa Lembongan is a small island located off the southeast coast of Bali, Indonesia. Far quieter than its bustling mainland neighbor, Lembongan is a haven of relaxation, natural wonders, and coastal adventure. The island features dramatic limestone cliffs dropping straight into a vibrant turquoise ocean, pristine sandy coves, and dense mangrove forests.
+                </p>
+                <br>
+                <p class="detail-text">
+                    Lembongan is renowned for its world-class aquatic activities. Travelers from across the globe gather here to snorkel and dive with majestic reef manta rays in crystal-clear water. Popular landmarks include the breathtaking Devil's Tears, where massive waves crash against rocky outcrops shooting mist high into the air, and Dream Beach, a secluded bay with powdery white sand.
+                </p>
+            </section>
+
+            <section class="highlight-box">
+                "A quiet sanctuary away from the hustle of mainland Bali, offering breathtaking vistas of Mount Agung floating on the horizon."
+            </section>
+
+            <section>
+                <h2 class="detail-section-title">what to do</h2>
+                <p class="detail-text">
+                    Explore the island by scooter, crossing the iconic yellow bridge to neighboring Nusa Ceningan. Take a guided boat ride through the serene mangrove forests at the north end of the island, or experience the thrill of cliff jumping at Blue Lagoon. Don't miss witnessing the traditional seaweed farming, which remains a core livelihood for local villagers.
+                </p>
+            </section>
+        </article>
+
+        <!-- Right: Sidebar Info & Booking Form -->
+        <aside class="detail-sidebar">
+            
+            <!-- Quick Facts Card -->
+            <div class="info-card">
+                <h2 class="detail-section-title" style="margin-bottom: 10px;">Quick Facts</h2>
+                
+                <div class="fact-item">
+                    <span class="fact-label">Average Temp</span>
+                    <span class="fact-value">27°C - 31°C</span>
+                </div>
+                
+                <div class="fact-item">
+                    <span class="fact-label">Best Time to Visit</span>
+                    <span class="fact-value">May - September</span>
+                </div>
+                
+                <div class="fact-item">
+                    <span class="fact-label">Coordinates</span>
+                    <span class="fact-value">8.6757° S, 115.4491° E</span>
+                </div>
+                
+                <div class="fact-item">
+                    <span class="fact-label">Difficulty</span>
+                    <span class="fact-value">Easy</span>
+                </div>
+            </div>
+
+            <!-- Itinerary Planner Trigger Card -->
+            <div class="info-card">
+                <h2 class="detail-section-title" style="margin-bottom: 10px;">Plan Your Trip</h2>
+                <p class="detail-text" style="font-size: 0.8rem; margin-bottom: 10px;">
+                    Use our glassmorphic planner wizard to select your interests, lodging, and duration to generate a custom itinerary.
+                </p>
+                <button class="btn-book" id="openPlannerBtn">Plan Custom Itinerary</button>
+            </div>
+
+            <!-- 360° Virtual Tour Trigger Card -->
+            <div class="info-card">
+                <h2 class="detail-section-title" style="margin-bottom: 10px;">Virtual Explorer</h2>
+                <p class="detail-text" style="font-size: 0.8rem; margin-bottom: 10px;">
+                    Immerse yourself in a full 360° virtual tour of this stunning destination before you visit.
+                </p>
+                <button class="btn-book" id="openVRBtn" style="background:#00a8ff; box-shadow: 0 4px 15px rgba(0, 168, 255, 0.3);">Explore in 360° VR</button>
+            </div>
+            
+        </aside>
+
+    </main>
+
+    <!-- 360° VR Tour Modal -->
+    <div class="vr-modal" id="vrModal">
+        <div class="vr-modal-content">
+            <button class="vr-close" id="closeVRBtn" aria-label="Close virtual tour">&times;</button>
+            <div class="vr-container" id="vrContainer"></div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    <script src="theme.js"></script>
+    <script src="planner.js"></script>
+    <script src="weather.js"></script>
+</body>
+</html>

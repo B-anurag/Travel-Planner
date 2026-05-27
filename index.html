@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the breathtaking landscapes of Indonesia. Discover Mount Kelimutu, Nusa Penida, Bali, and Raja Ampat. Plan your premium travel holiday today.">
+    <title>TRAVEL - Visit Indonesia</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header" id="header">
+        <a href="#" class="logo-container" id="logoLink">
+            <span class="logo-dot"></span>
+            <span>TRAVEL</span>
+        </a>
+        
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="#hero" class="nav-link active">wide sea</a>
+            <a href="#recommendations" class="nav-link">mountains</a>
+            <a href="#holiday" class="nav-link">island</a>
+            <a href="#reviews" class="nav-link">experiences</a>
+            <a href="#recommendations" class="nav-cta-btn">plan trip</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero" style="background-image: url('assets/hero_kelimutu.png');">
+        <div class="hero-content">
+            <div class="hero-main">
+                <h1 class="hero-title" id="heroTitle">VISIT<br>INDONESIA</h1>
+            </div>
+            
+            <!-- Vertical Pager (Interactive Slide Control) -->
+            <div class="hero-pager" id="heroPager">
+                <div class="pager-item" data-slide="01">01</div>
+                <div class="pager-item" data-slide="02">02</div>
+                <div class="pager-item active" data-slide="03">03</div>
+                <div class="pager-item" data-slide="04">04</div>
+                <div class="pager-item" data-slide="05">05</div>
+            </div>
+        </div>
+
+        <!-- Hero bottom columns layout -->
+        <div class="hero-footer">
+            <div class="hero-col">
+                <p class="hero-col-desc" id="col1Desc">
+                    Mount Kelimutu is a volcano located on Flores Island, NTT Province, Indonesia. The location of this mountain is precisely in Pemo Village.
+                </p>
+                <div class="swipe-container">
+                    <a href="javascript:void(0)" class="swipe-link" id="swipeBtn">
+                        <span>SWIPE &gt;&gt;</span>
+                        <div class="swipe-bar"></div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-col">
+                <p class="hero-col-desc" id="col2Desc">
+                    Nusa Penida Island is in the southeastern part of the mainland island of Bali.
+                </p>
+            </div>
+            
+            <div class="hero-col">
+                <p class="hero-col-desc" id="col3Desc">
+                    The Raja Ampat Islands are a group of islands located in the western part of the Bird's Head peninsula on the island of New Guinea.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="section recommendations-section" id="recommendations">
+        <span class="section-subtitle">confusion? These recommendation</span>
+        <h2 class="section-title">destination recommendations</h2>
+        
+        <!-- Cards Grid -->
+        <div class="cards-grid">
+            
+            <!-- Card 1 -->
+            <a href="destination-lembongan.html" class="card" id="card1">
+                <div class="card-bg" style="background-image: url('assets/nusa_lembongan.png');"></div>
+                <div class="card-content">
+                    <h3 class="card-place">1st place</h3>
+                    <p class="card-location">Nusa Lembongan island</p>
+                </div>
+            </a>
+            
+            <!-- Card 2 -->
+            <a href="destination-ulun-danu.html" class="card" id="card2">
+                <div class="card-bg" style="background-image: url('assets/pura_ulun.png');"></div>
+                <div class="card-content">
+                    <h3 class="card-place">2nd place</h3>
+                    <p class="card-location">Pura ulun bedugul Bali</p>
+                </div>
+            </a>
+            
+            <!-- Card 3 -->
+            <a href="destination-piaynemo.html" class="card" id="card3">
+                <div class="card-bg" style="background-image: url('assets/piaynemo.png');"></div>
+                <div class="card-content">
+                    <h3 class="card-place">3rd place</h3>
+                    <p class="card-location">Piyaynemo raja Ampat</p>
+                </div>
+            </a>
+            
+            <!-- Card 4 -->
+            <a href="destination-kelimutu.html" class="card" id="card4">
+                <div class="card-bg" style="background-image: url('assets/kelimutu_lake.png');"></div>
+                <div class="card-content">
+                    <h3 class="card-place">4th place</h3>
+                    <p class="card-location">Gunung Kelimutu</p>
+                </div>
+            </a>
+            
+        </div>
+        
+        <div class="cards-divider"></div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section map-section" id="map-section">
+        <span class="section-subtitle">explore the archipelago</span>
+        <h2 class="section-title">interactive travel map</h2>
+        <div id="map" class="map-container"></div>
+    </section>
+
+    <!-- Traveler Experiences Section -->
+    <section class="section reviews-section" id="reviews">
+        <span class="section-subtitle">what they say</span>
+        <h2 class="section-title">traveler experiences</h2>
+        
+        <div class="reviews-carousel-container">
+            <div class="reviews-track" id="reviewsTrack">
+                <!-- Slide 1 -->
+                <div class="review-slide">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="assets/social_rice.png" alt="Sarah Jenkins" class="reviewer-img">
+                            <div class="reviewer-info">
+                                <h4>Sarah Jenkins</h4>
+                                <p>Travel Blogger & Adventurer</p>
+                            </div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="review-text">
+                            "Waking up to the sunrise over Ubud's rice terraces was magical. The local people are so warm, and the scenery in Bali is absolutely breathtaking. Can't wait to return!"
+                        </p>
+                        <div class="review-tags">
+                            <span class="review-tag">#Adventure</span>
+                            <span class="review-tag">#UbudSunrise</span>
+                            <span class="review-tag">#Wanderlust</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="review-slide">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="assets/social_turtle.png" alt="Marco Rossi" class="reviewer-img">
+                            <div class="reviewer-info">
+                                <h4>Marco Rossi</h4>
+                                <p>Marine Biologist / Diver</p>
+                            </div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="review-text">
+                            "Diving in Raja Ampat is a surreal experience. The coral reef health and the variety of marine life, including swimming with majestic sea turtles, is second to none."
+                        </p>
+                        <div class="review-tags">
+                            <span class="review-tag">#RajaAmpat</span>
+                            <span class="review-tag">#ScubaDiving</span>
+                            <span class="review-tag">#MarineLife</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="review-slide">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="assets/social_cliff.png" alt="Aiko Tanaka" class="reviewer-img">
+                            <div class="reviewer-info">
+                                <h4>Aiko Tanaka</h4>
+                                <p>Landscape Photographer</p>
+                            </div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="review-text">
+                            "The dramatic cliffs of Nusa Penida and the sunset views from Nusa Lembongan are a photographer's dream. Every single frame looks like a postcard."
+                        </p>
+                        <div class="review-tags">
+                            <span class="review-tag">#LandscapePhotography</span>
+                            <span class="review-tag">#NusaPenida</span>
+                            <span class="review-tag">#Sunset</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-dots" id="carouselDots">
+                <span class="carousel-dot active" data-index="0"></span>
+                <span class="carousel-dot" data-index="1"></span>
+                <span class="carousel-dot" data-index="2"></span>
+            </div>
+        </div>
+
+        <h3 class="social-grid-title">shared by travelers on social media</h3>
+        <div class="social-grid">
+            <!-- Item 1 -->
+            <div class="social-item" data-img="assets/social_cliff.png" data-caption="Chasing sunsets on the edge of Nusa Penida. Absolute bliss! 🌅 #indonesia #nusapenida #sunset">
+                <img src="assets/social_cliff.png" alt="Sunset cliff view">
+                <div class="social-overlay">
+                    <div class="social-overlay-icons">
+                        <span class="social-icon-stat">❤️ 1,204</span>
+                        <span class="social-icon-stat">💬 48</span>
+                    </div>
+                    <span class="social-handle">@cliff_explorer</span>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="social-item" data-img="assets/social_turtle.png" data-caption="Had the honor of swimming with this ancient giant in Raja Ampat. Coral gardens are thriving! 🐢🌊 #diverlife #saveouroceans #indonesia">
+                <img src="assets/social_turtle.png" alt="Sea turtle swimming">
+                <div class="social-overlay">
+                    <div class="social-overlay-icons">
+                        <span class="social-icon-stat">❤️ 3,421</span>
+                        <span class="social-icon-stat">💬 112</span>
+                    </div>
+                    <span class="social-handle">@marine_marco</span>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="social-item" data-img="assets/social_rice.png" data-caption="Morning view in Ubud. Breakfast with a side of endless emerald green rice fields. 🌾☕ #ubudbali #balitravel #breakfastview">
+                <img src="assets/social_rice.png" alt="Ubud rice fields breakfast">
+                <div class="social-overlay">
+                    <div class="social-overlay-icons">
+                        <span class="social-icon-stat">❤️ 890</span>
+                        <span class="social-icon-stat">💬 31</span>
+                    </div>
+                    <span class="social-handle">@travel_tasty</span>
+                </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="social-item" data-img="assets/social_boat.png" data-caption="Sailing on a traditional phinisi yacht around Raja Ampat's iconic karst islands. Pure paradise. ⛵🏝️ #rajaampat #yachtlife #paradise">
+                <img src="assets/social_boat.png" alt="Phinisi boat in Raja Ampat">
+                <div class="social-overlay">
+                    <div class="social-overlay-icons">
+                        <span class="social-icon-stat">❤️ 2,130</span>
+                        <span class="social-icon-stat">💬 89</span>
+                    </div>
+                    <span class="social-handle">@ocean_wanderer</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget & Currency Calculator Section -->
+    <section class="section budget-section" id="budget">
+        <span class="section-subtitle">estimate your travel cost</span>
+        <h2 class="section-title">plan your budget</h2>
+
+        <div class="budget-grid">
+            <!-- Left: Inputs & Form Controls -->
+            <div class="budget-card input-card">
+                <div class="budget-form-row">
+                    <div class="budget-form-group">
+                        <label class="budget-label" for="calcDays">Duration of Stay</label>
+                        <div class="slider-val-box">
+                            <span class="slider-display" id="calcDaysDisplay">5 Days</span>
+                        </div>
+                        <input class="range-slider" type="range" id="calcDays" min="3" max="14" value="5">
+                    </div>
+                </div>
+
+                <div class="budget-form-row two-col">
+                    <div class="budget-form-group">
+                        <label class="budget-label" for="calcGuests">Number of Guests</label>
+                        <input class="form-input" type="number" id="calcGuests" min="1" max="10" value="2">
+                    </div>
+                    <div class="budget-form-group">
+                        <label class="budget-label">Season Tier</label>
+                        <div class="choice-group">
+                            <button class="choice-btn active" data-season="off">Off-Peak</button>
+                            <button class="choice-btn" data-season="peak">Peak Season</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="budget-form-row">
+                    <div class="budget-form-group">
+                        <label class="budget-label">Dining Preference</label>
+                        <div class="choice-group three-col">
+                            <button class="choice-btn active" data-dining="local">Street Food</button>
+                            <button class="choice-btn" data-dining="mid">Mid-Range</button>
+                            <button class="choice-btn" data-dining="fine">Fine Dining</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="budget-form-row">
+                    <label class="budget-label">Select Activities</label>
+                    <div class="activity-checkbox-grid">
+                        <label class="activity-checkbox-card" for="chkDiving">
+                            <input type="checkbox" id="chkDiving" checked>
+                            <span class="chk-name">Diving & Snorkeling</span>
+                        </label>
+                        <label class="activity-checkbox-card" for="chkHiking">
+                            <input type="checkbox" id="chkHiking">
+                            <span class="chk-name">Volcano Hiking</span>
+                        </label>
+                        <label class="activity-checkbox-card" for="chkCulture">
+                            <input type="checkbox" id="chkCulture" checked>
+                            <span class="chk-name">Culture & Temples</span>
+                        </label>
+                        <label class="activity-checkbox-card" for="chkSpa">
+                            <input type="checkbox" id="chkSpa">
+                            <span class="chk-name">Spa & Wellness</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Live Output, Chart, & Currencies -->
+            <div class="budget-card output-card">
+                <div class="currency-header">
+                    <span class="currency-title">Estimated Cost</span>
+                    <div class="currency-toggles" id="currencyToggles">
+                        <button class="currency-btn active" data-currency="USD">USD ($)</button>
+                        <button class="currency-btn" data-currency="IDR">IDR (Rp)</button>
+                        <button class="currency-btn" data-currency="EUR">EUR (€)</button>
+                        <button class="currency-btn" data-currency="AUD">AUD ($)</button>
+                    </div>
+                </div>
+
+                <!-- Live Price Indicator -->
+                <div class="price-container">
+                    <span class="price-value" id="calcTotalPrice">$0</span>
+                    <span class="price-unit">USD</span>
+                </div>
+
+                <!-- Cost Breakdown Chart -->
+                <div class="chart-container">
+                    <div class="donut-chart-box">
+                        <svg width="180" height="180" viewBox="0 0 180 180" class="donut-svg">
+                            <!-- Background track -->
+                            <circle cx="90" cy="90" r="70" class="donut-track" fill="transparent" stroke="rgba(255,255,255,0.03)" stroke-width="12"></circle>
+                            <!-- Segments -->
+                            <circle cx="90" cy="90" r="70" id="segmentLodging" fill="transparent" stroke="var(--accent-red)" stroke-width="12" stroke-dasharray="439.8" stroke-dashoffset="439.8" transform="rotate(-90 90 90)" stroke-linecap="round"></circle>
+                            <circle cx="90" cy="90" r="70" id="segmentFood" fill="transparent" stroke="#00a8ff" stroke-width="12" stroke-dasharray="439.8" stroke-dashoffset="439.8" transform="rotate(-90 90 90)" stroke-linecap="round"></circle>
+                            <circle cx="90" cy="90" r="70" id="segmentActivities" fill="transparent" stroke="#4cd964" stroke-width="12" stroke-dasharray="439.8" stroke-dashoffset="439.8" transform="rotate(-90 90 90)" stroke-linecap="round"></circle>
+                            <circle cx="90" cy="90" r="70" id="segmentTransport" fill="transparent" stroke="#ffcc00" stroke-width="12" stroke-dasharray="439.8" stroke-dashoffset="439.8" transform="rotate(-90 90 90)" stroke-linecap="round"></circle>
+                        </svg>
+                        <div class="chart-center-label">
+                            <span class="label-heading">Total</span>
+                            <span class="label-subheading">Breakdown</span>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background-color: var(--accent-red);"></span>
+                            <span class="legend-text">Lodging (<span id="pctLodging">25%</span>)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background-color: #00a8ff;"></span>
+                            <span class="legend-text">Dining (<span id="pctFood">25%</span>)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background-color: #4cd964;"></span>
+                            <span class="legend-text">Activities (<span id="pctActivities">25%</span>)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background-color: #ffcc00;"></span>
+                            <span class="legend-text">Transport (<span id="pctTransport">25%</span>)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Image Lightbox -->
+    <div class="lightbox" id="imageLightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close image popup">&times;</button>
+            <img src="" alt="Full-size view" class="lightbox-img" id="lightboxImg">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+    </div>
+
+    <!-- Enjoy Your Holiday Section -->
+    <section class="holiday-section" id="holiday" style="background-image: url('assets/holiday_bg.png');">
+        <div class="holiday-main">
+            
+            <!-- Left Header -->
+            <div class="holiday-left">
+                <h2 class="holiday-title">
+                    TRAVEL AND<br>
+                    ENJOY YOUR<br>
+                    HOLIDAY
+                </h2>
+                
+                <button class="holiday-play-btn" id="mainPlayBtn" aria-label="Watch holiday promotion video">
+                    <span class="play-icon-circle">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </span>
+                    <span>choose your fun holiday</span>
+                </button>
+            </div>
+            
+            <!-- Right Description & Thumbnails -->
+            <div class="holiday-right">
+                <p class="holiday-desc">
+                    The Raja Ampat Islands are a group of islands located in the western part of the Bird's Head Peninsula on the island of New Guinea. Administratively, this cluster is under Raja Ampat Regency and Soron City.
+                </p>
+                
+                <div class="thumbnails-container">
+                    <!-- Thumbnail 1 -->
+                    <div class="thumb-card" id="thumbSwim" title="Play swim experience video">
+                        <img src="assets/thumb_swim.png" alt="Swimming in clear water over coral reef">
+                        <div class="thumb-play-overlay">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Thumbnail 2 -->
+                    <div class="thumb-card" id="thumbResort" title="Play resort walkthrough video">
+                        <img src="assets/thumb_resort.png" alt="Wooden boardwalk leading to overwater bungalows">
+                        <div class="thumb-play-overlay">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer" id="main-footer">
+        <div class="footer-container">
+            <div class="footer-column brand-col">
+                <a href="#" class="logo-container">
+                    <span class="logo-dot"></span>
+                    <span>TRAVEL</span>
+                </a>
+                <p class="footer-desc">
+                    Discover the breathtaking archipelago of Indonesia. From sacred volcanic lakes to vibrant coral reefs and serene water temples, explore luxury off-the-beaten-path journeys.
+                </p>
+            </div>
+            
+            <div class="footer-column links-col">
+                <h4>explore</h4>
+                <div class="footer-links">
+                    <a href="#hero" class="footer-link">Wide Sea</a>
+                    <a href="#recommendations" class="footer-link">Mountains</a>
+                    <a href="#map-section" class="footer-link">Travel Map</a>
+                    <a href="#reviews" class="footer-link">Experiences</a>
+                    <a href="#holiday" class="footer-link">Island Promo</a>
+                </div>
+            </div>
+
+            <div class="footer-column contact-col">
+                <h4>socials</h4>
+                <div class="footer-socials">
+                    <a href="https://instagram.com/algyspace_" target="_blank" rel="noopener" class="social-icon-link">
+                        Instagram (@algyspace_)
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="social-icon-link">
+                        GitHub / Portfolio
+                    </a>
+                    <a href="https://unsplash.com" target="_blank" rel="noopener" class="social-icon-link">
+                        Photography Showcase
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 TRAVEL Indonesia. All rights reserved. Crafted for premium adventures.</p>
+            <p class="designer-sig">Design reference by <a href="https://instagram.com/algyspace_" target="_blank" rel="noopener">@algyspace_</a></p>
+        </div>
+    </footer>
+
+    <!-- Custom Video Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <button class="video-modal-close" id="modalCloseBtn" aria-label="Close video player">&times; Close</button>
+            <div class="video-wrapper" style="position: relative; width: 100%; height: 100%; overflow: hidden;">
+                <div id="videoContainer" style="width: 100%; height: 100%;">
+                    <!-- Video player will be dynamically loaded here by JS -->
+                </div>
+                <!-- Hotspots Overlay Container -->
+                <div class="hotspots-overlay" id="hotspotsOverlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10;">
+                    <!-- Dynamic hotspots will be injected here by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Javascript Actions -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="map.js"></script>
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Pura Ulun Danu Beratan, the iconic floating temple on Lake Beratan, Bedugul, Bali. Learn about Balinese Hindu culture.">
+    <title>Pura Ulun Danu Beratan - TRAVEL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="detail-body">
+
+    <!-- Detail Page Header -->
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-dot"></span>
+            <span>TRAVEL</span>
+        </a>
+    </header>
+
+    <!-- Detail Hero Section -->
+    <section class="detail-hero" style="background-image: url('assets/pura_ulun.png');">
+        <div class="detail-hero-content">
+            <a href="index.html" class="back-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                <span>Back to Destinations</span>
+            </a>
+            <span class="detail-place">2nd place</span>
+            <h1 class="detail-title">Pura Ulun Danu Bali</h1>
+        </div>
+    </section>
+
+    <!-- Content Layout -->
+    <main class="detail-container">
+        
+        <!-- Left: Main Information -->
+        <article class="detail-main-info">
+            <section>
+                <h2 class="detail-section-title">about the destination</h2>
+                <p class="detail-text">
+                    Pura Ulun Danu Beratan, or the temple on the lake, is one of the most iconic and frequently photographed temples in Bali, Indonesia. Built in 1633, this major Shaivite water temple complex is located on the shores of Lake Beratan in the mountainous region of Bedugul. Because of its unique position on the edge of the lake, it appears to float majestically on the water when the lake levels rise.
+                </p>
+                <br>
+                <p class="detail-text">
+                    The temple is dedicated to Dewi Danu, the lake goddess of water, fertility, and agriculture. Balinese farmers and citizens gather here to perform ceremonies and make offerings, asking for a continuous water supply to irrigate rice fields throughout central Bali. The backdrop of misty mountains, cool alpine breezes, and reflective lake water creates a magical, mystical atmosphere.
+                </p>
+            </section>
+
+            <section class="highlight-box">
+                "A sacred monument floating in mountain mists, bridging centuries-old Balinese spirituality with untouched natural beauty."
+            </section>
+
+            <section>
+                <h2 class="detail-section-title">what to do</h2>
+                <p class="detail-text">
+                    Stroll through the beautifully manicured lakeside gardens surrounding the temple complex. Rent a traditional paddleboat or speedboat to cruise around Lake Beratan, capturing stunning panoramic angles of the multi-tiered shrine roofs (meru). Explore the nearby Bedugul traditional market to sample local fresh strawberries, spices, and handcrafted souvenirs.
+                </p>
+            </section>
+        </article>
+
+        <!-- Right: Sidebar Info & Booking Form -->
+        <aside class="detail-sidebar">
+            
+            <!-- Quick Facts Card -->
+            <div class="info-card">
+                <h2 class="detail-section-title" style="margin-bottom: 10px;">Quick Facts</h2>
+                
+                <div class="fact-item">
+                    <span class="fact-label">Altitude</span>
+                    <span class="fact-value">1,239 meters</span>
+                </div>
+                
+                <div class="fact-item">
+                    <span class="fact-label">Best Time to Visit</span>
+                    <span class="fact-value">April - October</span>
+                </div>
+                
+                <div class="fact-item">
+                    <span class="fact-label">Coordinates</span>
+                    <span class="fact-value">8.2751° S, 115.1663° E</span>
+                </div>
+                
+                <div class="fact-item">
+                    <span class="fact-label">Difficulty</span>
+                    <span class="fact-value">Very Easy</span>
+                </div>
+            </div>
+
+            <!-- Itinerary Planner Trigger Card -->
+            <div class="info-card">
+                <h2 class="detail-section-title" style="margin-bottom: 10px;">Plan Your Trip</h2>
+                <p class="detail-text" style="font-size: 0.8rem; margin-bottom: 10px;">
+                    Use our glassmorphic planner wizard to select your interests, lodging, and duration to generate a custom itinerary.
+                </p>
+                <button class="btn-book" id="openPlannerBtn">Plan Custom Itinerary</button>
+            </div>
+
+            <!-- 360° Virtual Tour Trigger Card -->
+            <div class="info-card">
+                <h2 class="detail-section-title" style="margin-bottom: 10px;">Virtual Explorer</h2>
+                <p class="detail-text" style="font-size: 0.8rem; margin-bottom: 10px;">
+                    Immerse yourself in a full 360° virtual tour of this stunning destination before you visit.
+                </p>
+                <button class="btn-book" id="openVRBtn" style="background:#00a8ff; box-shadow: 0 4px 15px rgba(0, 168, 255, 0.3);">Explore in 360° VR</button>
+            </div>
+            
+        </aside>
+
+    </main>
+
+    <!-- 360° VR Tour Modal -->
+    <div class="vr-modal" id="vrModal">
+        <div class="vr-modal-content">
+            <button class="vr-close" id="closeVRBtn" aria-label="Close virtual tour">&times;</button>
+            <div class="vr-container" id="vrContainer"></div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    <script src="theme.js"></script>
+    <script src="planner.js"></script>
+    <script src="weather.js"></script>
+</body>
+</html>
